@@ -1,0 +1,25 @@
+{
+  "id": "hardin233152-five-column-sum-exclusion",
+  "revision": 2,
+  "problem_ids": [
+    "hardin233152",
+    "hardin233153",
+    "hardin233154"
+  ],
+  "topic": "Hardin's horizontal and antidiagonal sum-exclusion array recurrences and Barker's generating functions",
+  "title": "Proofs of Hardin's sum-exclusion array recurrences and Barker's generating functions",
+  "creators": [
+    {
+      "name": "Ma, Haobo",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Zhang, Wenlin",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We prove Hardin's empirical five-column recurrence in OEIS A233152, FORMULA 1 (entry revision 8; original entry December 5, 2013), for every height n >= 3 by a three-class quotient of the legal rows. The resulting quotient gives a(n) = 15*a(n-1) - 18*a(n-2), a(1) = 48, a(2) = 648, and proves Barker's empirical generating function in FORMULA 2 (October 8, 2018). The same transfer argument proves all seven column recurrences and all seven row-order claims in OEIS A233155, including orders 7, 9, and 27 for heights five, six, and seven. The corresponding rational generating functions give their minimal eventual orders.",
+  "summary": "A three-class quotient proves the five-column recurrence for every height n >= 3. Exact vector identities prove all fourteen companion recurrences; rational generating functions establish their minimal eventual orders, including 7, 9 and 27 for fixed heights five, six and seven.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/c756180f856821b32ddcd5bd4ece12abe20eb600/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233152Column.lean"
+}

@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf{1}}
+\title{Proofs of Hardin's sum-exclusion array recurrences\protect\\and Barker's generating functions}
+\author{Haobo Ma\textsuperscript{1}\quad Wenlin Zhang\textsuperscript{2,1}\\[3pt]
+\small \textsuperscript{1}ChronoAI Pte Ltd, Singapore\\
+\small \textsuperscript{2}National University of Singapore}
+\date{November 15, 2026\\[2pt]\small CC BY 4.0}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Hardin's empirical five-column recurrence in OEIS A233152,
+FORMULA 1 (entry revision 8; original entry December 5, 2013), for every
+height $n\geq3$ by a three-class quotient of the legal rows.
+The resulting quotient gives $a_n=15a_{n-1}-18a_{n-2}$ with
+$a_1=48$ and $a_2=648$, and proves Barker's empirical generating function
+in FORMULA 2 of the same entry (October 8, 2018).
+The same transfer argument proves all seven column recurrences and all
+seven row-order claims in OEIS A233155, including orders 7, 9, and 27
+for heights five, six, and seven. The corresponding rational generating
+functions give their minimal eventual orders.
+\end{abstract}
+
+\section{The counting problem}
+For positive integers $n,k$, let $T(n,k)$ count labelled arrays
+$x=(x_{i,j})\in\{0,1,2\}^{n\times k}$ such that
+\begin{align}
+ x_{i,j}+x_{i,j+1}&\ne2 &&(1\leq i\leq n,\ 1\leq j<k),\label{eq:horizontal}\\
+ x_{i,j+1}+x_{i+1,j}&\ne2 &&(1\leq i<n,\ 1\leq j<k).\label{eq:diagonal}
+\end{align}
+There is no vertical restriction, boundary identification, or identification
+under permutations of the three values. Reflecting every row reverses the
+chosen diagonal orientation without changing the count.
+
+Hardin records the recurrence for $a_n=T(n,5)$ as ``Empirical'' in
+\cite[FORMULA 1]{oeis5}; Barker records a generating function as
+``Empirical g.f.'' in the next formula. The five-column sequence is also
+column 5 of Hardin's table \cite{oeistable}.
+A direct row transfer has 48 states. The reduction below replaces it by
+three states and displays the identity responsible for the order-two
+recurrence. Thus the count is determined at every height, rather than by
+a match to a finite list of terms. Appendix~\ref{app:siblings} gives
+the same type of all-length proof for the companion formulas, including
+the explicit coefficients in the separate row entries \cite{oeisrows}.
+Hardin's original entries and Barker's later empirical formulas are the
+sources of the statements.
+
+\begin{theorem}\label{thm:main}
+For $a_n=T(n,5)$, one has
+\[
+ a_1=48,\qquad a_2=648,\qquad
+ a_n=15a_{n-1}-18a_{n-2}\quad(n\geq3).
+\]
+In particular,
+\begin{equation}\label{eq:gf}
+ \sum_{n\geq1}a_nz^n=\frac{24z(2-3z)}{1-15z+18z^2}.
+\end{equation}
+\end{theorem}
+
+\section{A three-class row transfer}
+A row $r=(r_1,\ldots,r_5)$ is legal if $r_j+r_{j+1}\ne2$ for
+$1\leq j<5$. There are $3\cdot2^4=48$ legal rows: the first entry
+has three choices and each later entry has two.
+Write $r\to s$ if $r_{j+1}+s_j\ne2$ for $1\leq j<5$.
+Then arrays are exactly paths of legal rows with these directed transitions.
+For an unambiguous description of the partition, encode a row by
+\[
+ c(r)=r_1+3r_2+9r_3+27r_4+81r_5.
+\]
+The following sets of codes partition the legal rows:
+\begin{align*}
+ C_0={}&\{0,1,30,32,90,91,151,152,210,212,241,242\},\\
+ C_1={}&\{3,5,9,10,27,28,48,50,81,82,97,98,144,145,\\
+       &\hspace{12mm}160,161,192,194,214,215,232,233,237,239\},\\
+ C_2={}&\{16,17,52,53,84,86,156,158,189,190,225,226\}.
+\end{align*}
+For every legal row in $C_i$, the numbers of legal successors in
+$C_0,C_1,C_2$ are the entries of row $i$ of
+\begin{equation}\label{eq:quotient}
+ Q=\begin{pmatrix}5&8&3\\4&7&3\\2&5&3\end{pmatrix},
+ \qquad w=(12,24,12).
+\end{equation}
+Here $w_i=|C_i|$. In particular, the classes can also be distinguished
+by their total successor counts $16,14,10$.
+
+We give an explicit finite way to check every entry of
+\eqref{eq:quotient}. If $[P]$ is 1 when $P$ holds and 0 otherwise, the
+number of successors of $r$ in $C_t$ is
+\begin{equation}\label{eq:finite}
+ \sum_{s_1,\ldots,s_5=0}^2
+ [c(s)\in C_t]\prod_{j=1}^4
+ [s_j+s_{j+1}\ne2]\,[r_{j+1}+s_j\ne2].
+\end{equation}
+For the 12, 24, and 12 rows in the displayed classes, respectively,
+the triples from \eqref{eq:finite} are $(5,8,3)$, $(4,7,3)$, and
+$(2,5,3)$. This is a finite certificate: the three code sets and the
+four-bond tests specify every summand. The accompanying
+\texttt{certificate.json} lists all 48 triples; \texttt{verify.py}
+recomputes them directly from the two adjacency conditions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $f_m(i)$ be the number of ways to append $m$ rows to any fixed row
+in $C_i$. For $m=0$ it is 1. If $f_m$ depends only on the class, the
+successor counts give $f_{m+1}=Qf_m$, so induction proves
+$f_m=Q^m\one$, where $\one=(1,1,1)^{\mathsf T}$.
+Choosing the first row therefore gives, for every $n\geq1$,
+\begin{equation}\label{eq:count}
+ a_n=wQ^{n-1}\one.
+\end{equation}
+Direct multiplication gives
+\[
+ Q\one=\begin{pmatrix}16\\14\\10\end{pmatrix},\qquad
+ Q^2\one=\begin{pmatrix}222\\192\\132\end{pmatrix}
+       =15Q\one-18\one.
+\]
+Multiplying this vector identity by $wQ^{n-3}$ proves the recurrence
+for every $n\geq3$. Equation~\eqref{eq:count} also gives
+$a_1=12+24+12=48$ and
+$a_2=12\cdot16+24\cdot14+12\cdot10=648$.
+Finally, for $A(z)=\sum_{n\geq1}a_nz^n$, the recurrence implies
+$(1-15z+18z^2)A(z)=48z+(648-15\cdot48)z^2=48z-72z^2$,
+which is \eqref{eq:gf} as an identity of formal power series.
+\end{proof}
+
+\begin{corollary}\label{cor:closed}
+Put $\alpha=(15+3\sqrt{17})/2$ and $\beta=(15-3\sqrt{17})/2$.
+For $n\geq1$,
+\[
+ a_n=\left(24+\frac{96}{\sqrt{17}}\right)\alpha^{n-1}
+       +\left(24-\frac{96}{\sqrt{17}}\right)\beta^{n-1}.
+\]
+Consequently $a_{n+1}/a_n\to\alpha$.
+\end{corollary}
+\begin{proof}
+Both powers satisfy the recurrence since $\alpha,\beta$ are roots of
+$t^2-15t+18$. Their stated combination has values 48 and 648 at
+$n=1,2$, so uniqueness of the recurrence proves the formula.
+As $0<\beta<\alpha$ and $24+96/\sqrt{17}>0$, division by
+$\alpha^{n-1}$ gives the limit.
+\end{proof}
+The recurrence has minimal order even among eventual homogeneous recurrences
+with constant real coefficients. Indeed, put
+$D_n=a_na_{n+2}-a_{n+1}^2$. Then $D_1=5184$, and the recurrence gives
+\[
+ D_{n+1}=a_{n+2}(15a_{n+1}-a_{n+2})-18a_{n+1}^2
+         =18D_n.
+\]
+Thus $D_n=5184\cdot18^{n-1}>0$ for every $n\geq1$, whereas an
+eventual first-order recurrence would force all sufficiently late $D_n$ to vanish.
+The empty array has count $T(0,5)=1$ if that convention is added.
+It does not extend the recurrence to $n=2$: $15\cdot48-18=702\ne648$.
+
+\begin{corollary}[A prescribed first row]\label{cor:boundary}
+Fix a legal first row in $C_i$, and let $u_n^{(i)}$ count its extensions
+to height $n\geq1$. Set $(d_0,d_1,d_2)=(16,14,10)$. Then
+\[
+ u_1^{(i)}=1,\qquad u_2^{(i)}=d_i,\qquad
+ u_n^{(i)}=15u_{n-1}^{(i)}-18u_{n-2}^{(i)}\quad(n\geq3),
+\]
+and
+\[
+ \sum_{n\geq1}u_n^{(i)}z^n
+ =\frac{z+(d_i-15)z^2}{1-15z+18z^2}.
+\]
+The same recurrence holds for every fixed linear combination of the
+counts with prescribed first rows.
+\end{corollary}
+\begin{proof}
+The count is the $i$th coordinate of $Q^{n-1}\one$.
+Multiplying $Q^2\one=15Q\one-18\one$ by $Q^{n-3}$ proves the
+recurrence coordinatewise. Multiplication of its power series by
+$1-15z+18z^2$ gives the displayed numerator. Linearity proves the last
+assertion.
+\end{proof}
+
+\section{Companion formulas and verification scope}
+Appendix~\ref{app:siblings} proves the explicit recurrences in the companion
+entries by the same path-counting argument. In the table, ``Proved''
+refers to a formula or empirical claim actually recorded by its source.
+The prescribed-boundary statement is an additional consequence, not a
+conjecture posed there.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}@{}}
+\toprule
+Source item & Mathematical coverage\\\midrule
+A233152, FORMULA 1 & Proved: Theorem~\ref{thm:main}.\\
+A233152, FORMULA 2 (Barker, 2018) & Proved: equation~\eqref{eq:gf}.\\
+A233155, column $k=5$ & Proved: Theorem~\ref{thm:main}.\\
+A233155, columns $k=1,2,3,4,6,7$ & Proved: Appendix~\ref{app:siblings}, Table~\ref{tab:columns}.\\
+A233155, rows $n=1,2,3,4$ & Proved: Appendix~\ref{app:siblings}, Table~\ref{tab:rows}.\\
+A233155, rows $n=5,6,7$ (orders 7, 9, 27); A233158--A233160, FORMULA & Proved: Appendix~\ref{app:siblings}, including minimality.\\
+A233153--A233154, FORMULA 1--2; A233156--A233157, FORMULA 1--2 & Proved: recurrences and Barker's generating functions, Appendix~\ref{app:siblings}.\\
+A233155, six CROSSREFS identities & Proved: equations~\eqref{eq:powers}--\eqref{eq:shortrows}.\\
+Prescribed first row & Not posed; proved in Corollary~\ref{cor:boundary}.\\
+Extension to height zero with count 1 & Not asserted in the source; fails at $n=2$: $702\ne648$.\\
+Specific formulas for other heights and widths & Not covered.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pinned Lean declaration \texttt{HardinA233152Column.result}
+in \cite{lean} states the five-column recurrence at every index $n+3$
+for $n\in\mathbb N$. Its definitions use exactly
+\eqref{eq:horizontal}--\eqref{eq:diagonal}.
+The declaration \texttt{finite\_certificate} supplies the successor counts,
+class sizes, and $Q^3\one=15Q^2\one-18Q\one$.
+The shared file \cite{leanbridge} defines the literal array count
+\texttt{T}, the two adjacency predicates \texttt{rowLegal} and
+\texttt{compatible}, and \texttt{count\_transfer}, the quotient-to-array
+counting identity for heights $n+2$ with $n\in\mathbb N$.
+The generating functions, closed form, minimality, and prescribed-boundary
+corollary have written proofs here. The companion recurrences use the
+written transfer lemma and exact finite vector identities. Their minimal
+orders use exact polynomial greatest-common-divisor computations.
+
+\appendix
+\section{Explicit companion recurrences}\label{app:siblings}
+Here is a single reduction that makes the further finite certificates
+sufficient for all lengths. For a finite directed graph with adjacency
+matrix $M$, let $v_0=\one$, $v_{j+1}=Mv_j$, and
+$b_\ell=\one^{\mathsf T}M^{\ell-1}\one$ for $\ell\geq1$.
+
+\begin{lemma}\label{lem:transfer}
+If integers $d\geq1$, $s\geq0$, and $c_1,\ldots,c_d$ satisfy
+\begin{equation}\label{eq:certificate}
+ v_{s+d}=\sum_{j=1}^dc_jv_{s+d-j},
+\end{equation}
+then $b_\ell=\sum_{j=1}^dc_jb_{\ell-j}$ for every
+$\ell\geq s+d+1$.
+\end{lemma}
+\begin{proof}
+Multiply \eqref{eq:certificate} by
+$\one^{\mathsf T}M^{\ell-1-s-d}$. The exponent is nonnegative
+in the stated range and the $j$th term becomes $c_jb_{\ell-j}$.
+\end{proof}
+
+Writing $b_m=0$ for $m\leq0$ for power-series calculations, put
+\begin{equation}\label{eq:rational}
+ D(z)=1-\sum_{j=1}^dc_jz^j,\qquad
+ N(z)=\sum_{m=1}^{s+d}\left(b_m-\sum_{j=1}^dc_jb_{m-j}\right)z^m.
+\end{equation}
+The lemma gives $\sum_{m\geq1}b_mz^m=N(z)/D(z)$.
+If $c_d\ne0$ and $\gcd(N,D)=1$, the eventual homogeneous recurrence has minimal
+order $d$: any other eventual recurrence gives a polynomial $E$ with
+$E(z)N(z)/D(z)$ polynomial, so coprimality implies $D\mid E$.
+This also applies to real coefficients, since coprimality over
+$\mathbb Q$ supplies a polynomial B\'ezout identity over $\mathbb R$.
+
+For fixed width $k$, take all legal $k$-entry rows as vertices and use
+the transition $r\to s$ defined above. The state count is
+$3\cdot2^{k-1}$ and $b_\ell=T(\ell,k)$.
+For fixed height $h$, take all columns $u\in\{0,1,2\}^h$ as
+vertices. A transition $u\to v$ is allowed exactly when
+\[
+ u_i+v_i\ne2\ (1\leq i\leq h),\qquad
+ v_i+u_{i+1}\ne2\ (1\leq i<h).
+\]
+These are the horizontal and antidiagonal bonds across two columns.
+There are $3^h$ states, and now $b_\ell=T(h,\ell)$.
+In both orientations the path-to-array map and its inverse concatenate
+the successive slices, so every admissible array is counted once.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+Width $k$ & States & $(c_1,\ldots,c_d)$ & $s$ & First $\ell$\\\midrule
+1 & 3 & $(3)$ & 0 & 2\\
+2 & 6 & $(4)$ & 0 & 2\\
+3 & 12 & $(6)$ & 0 & 2\\
+4 & 24 & $(9)$ & 1 & 2\\
+5 & 48 & $(15,-18)$ & 0 & 3\\
+6 & 96 & $(25,-90,81)$ & 1 & 4\\
+7 & 192 & $(42,-351,972,-810)$ & 0 & 5\\\bottomrule
+\end{tabular}
+\caption{Column formulas of A233155. ``First $\ell$'' includes the
+additional scalar boundary check when $s=1$.}\label{tab:columns}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+Height $h$ & States & $(c_1,\ldots,c_d)$ & $s$ & First $\ell$\\\midrule
+1 & 3 & $(2)$ & 0 & 2\\
+2 & 9 & $(3)$ & 1 & 3\\
+3 & 27 & $(5,-2)$ & 2 & 5\\
+4 & 81 & $(9,-15,6)$ & 4 & 8\\\bottomrule
+\end{tabular}
+\caption{Row formulas of A233155 for heights one through four. The length $\ell$ is the
+number of columns.}\label{tab:rows}
+\end{table}
+
+For the remaining three rows of A233155, the explicit coefficients are
+recorded in A233158, A233159, and A233160, respectively \cite{oeisrows}:
+\begin{align*}
+ c^{(5)}={}&(16,-64,76,17,-84,48,-8),\\
+ c^{(6)}={}&(30,-283,1038,-573,-6705,21056,-27636,17216,-4128),\\
+ c^{(7)}={}&(55,-1066,8965,-19778,-225541,2020719,\\
+ &-6851286,7381301,20655503,-79401996,80882723,\\
+ &65337447,-222811374,135953338,120111164,\\
+ &-197698384,43440564,76879396,-52839536,-1810608,\\
+ &13170096,-4166800,-433792,532928,-126464,13056,-512).
+\end{align*}
+The triples (states, $s$, first $\ell$) are $(243,4,12)$,
+$(729,6,16)$, and $(2187,6,34)$; the corresponding orders are
+$d=7,9,27$. These give exactly the thresholds in the original entries.
+
+For each of the fourteen fixed-width or fixed-height cases, form
+$v_0,\ldots,v_{s+d}$ by the
+displayed transition tests. Equation~\eqref{eq:certificate} holds
+in every coordinate. The vectors and zero residuals appear in
+\texttt{certificate.json}. The enumeration in \texttt{verify.py}
+checks these identities and verifies $\gcd(N,D)=1$ in all fourteen cases.
+Thus Lemma~\ref{lem:transfer} proves each recurrence
+from $\ell=s+d+1$ onward.
+The earlier boundary checks in Table~\ref{tab:columns} are
+$T(2,4)=216=9\cdot24$ and
+\[
+ T(4,6)=842616
+ =25\cdot40392-90\cdot1944+81\cdot96.
+\]
+This establishes exactly the first indices stated in the tables.
+For row 1 there is also the direct formula $T(1,k)=3\cdot2^{k-1}$:
+each new entry has two choices.
+
+\begin{corollary}[The listed cross-reference identities]
+For every $n\geq1$,
+\begin{equation}\label{eq:powers}
+ T(n,1)=3^n,\quad T(n,2)=6\cdot4^{n-1},\quad
+ T(n,3)=2\cdot6^n,\quad T(n,4)=24\cdot9^{n-1}.
+\end{equation}
+For every $k\geq1$, and then for $k\geq2$, respectively,
+\begin{equation}\label{eq:shortrows}
+ T(1,k)=3\cdot2^{k-1},\qquad T(2,k)=8\cdot3^{k-1}.
+\end{equation}
+These establish the six sequence identities in A233155, CROSSREFS,
+with its stated shifts and ranges.
+\end{corollary}
+\begin{proof}
+The first four recurrences have order one and begin at $n=2$.
+Their first terms are $3,6,12,24$, so induction gives
+\eqref{eq:powers}. Row 1 follows by the two choices for each new entry.
+For row 2, $T(2,2)=24$ and the multiplier is 3 from $k=3$ onward,
+giving \eqref{eq:shortrows}. The cited cross-reference entries give
+exactly these powers: A000244$(n)=3^n$,
+A002023$(n)=6\cdot4^n$, A000400$(n)=6^n$,
+A055275$(n)=8\cdot9^{n-1}$ for $n\geq1$,
+A003945$(k)=3\cdot2^{k-1}$ for $k\geq1$, and
+A005051$(k-1)=8\cdot3^{k-1}$.
+\end{proof}
+
+\begin{corollary}[Barker's companion generating functions]
+Let $G_k(z)=\sum_{n\geq1}T(n,k)z^n$ and
+$H_h(z)=\sum_{k\geq1}T(h,k)z^k$. Then
+\begin{align*}
+ G_6(z)&=\frac{24z(4-19z+18z^2)}{1-25z+90z^2-81z^3},\\
+ G_7(z)&=\frac{24z(8-93z+279z^2-270z^3)}
+ {(1-3z)(1-39z+234z^2-270z^3)},\\
+ H_3(z)&=\frac{3z(9-13z+2z^2-8z^3)}{1-5z+2z^2},\\
+ H_4(z)&=\frac{3z(27-115z+117z^2-186z^3+96z^4-360z^5+216z^6)}
+ {1-9z+15z^2-6z^3}.
+\end{align*}
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:rational} to the corresponding row of each table.
+The required first terms are the sums of $v_0,\ldots,v_{s+d-1}$;
+substitution gives the displayed numerators. For $G_7$, the denominator
+expands to $1-42z+351z^2-972z^3+810z^4$.
+These are the empirical formulas signed by Barker on October 8, 2018
+(A233153--A233154) \cite{oeiscolumns}, and October 9, 2018
+(A233156--A233157) \cite{oeisrows}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{oeis5}
+R. H. Hardin; C. Barker (generating function).
+\emph{OEIS A233152}, NAME, FORMULA 1--2, OFFSET and CROSSREFS.
+Entry originated December 5, 2013; revision 8 dated October 8, 2018.
+\href{https://oeis.org/A233152}{oeis.org/A233152}.
+Accessed November 15, 2026.
+
+\bibitem{oeistable}
+R. H. Hardin.
+\emph{OEIS A233155}, NAME, FORMULA (column and row recurrences).
+Entry originated December 5, 2013; revision 6 dated September 3, 2022.
+\href{https://oeis.org/A233155}{oeis.org/A233155}.
+Accessed November 15, 2026. The six CROSSREFS entries A000244, A002023,
+A000400, A055275, A003945 and A005051 supply the power formulas quoted above.
+
+\bibitem{oeiscolumns}
+R. H. Hardin; C. Barker (generating functions).
+\emph{OEIS A233153 and A233154}, NAME and FORMULA 1--2.
+Entries originated December 5, 2013; generating functions October 8, 2018.
+\href{https://oeis.org/A233153}{A233153};
+\href{https://oeis.org/A233154}{A233154}.
+Accessed November 15, 2026.
+
+\bibitem{oeisrows}
+R. H. Hardin; C. Barker (generating functions for heights 3 and 4).
+\emph{OEIS A233156--A233160}, NAME and FORMULA.
+Entries originated December 5, 2013; Barker's generating functions
+October 9, 2018.
+\href{https://oeis.org/A233156}{A233156};
+\href{https://oeis.org/A233157}{A233157};
+\href{https://oeis.org/A233158}{A233158};
+\href{https://oeis.org/A233159}{A233159};
+\href{https://oeis.org/A233160}{A233160}.
+Accessed November 15, 2026.
+
+\bibitem{lean}
+\emph{Five-column sum-exclusion recurrence: formal declarations
+\texttt{result} and \texttt{finite\_certificate}}.
+\href{https://github.com/the-omega-institute/trureturing/blob/c756180f856821b32ddcd5bd4ece12abe20eb600/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233152Column.lean}{Pinned Lean source},
+revision \texttt{c756180f856821b32ddcd5bd4ece12abe20eb600}.
+
+\bibitem{leanbridge}
+\emph{Literal row counting and quotient identities: declarations
+\texttt{T}, \texttt{rowLegal}, \texttt{compatible}, and
+\texttt{count\_transfer}}.
+\href{https://github.com/the-omega-institute/trureturing/blob/c756180f856821b32ddcd5bd4ece12abe20eb600/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233155RowTransfer.lean}{Pinned Lean source},
+revision \texttt{c756180f856821b32ddcd5bd4ece12abe20eb600}.
+\end{thebibliography}
+\end{document}

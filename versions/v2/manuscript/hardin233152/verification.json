@@ -1,0 +1,85 @@
+{
+  "arithmetic": "exact integers and rational polynomial arithmetic",
+  "five_column_legal_rows": 48,
+  "five_column_ordered_row_pairs": 2304,
+  "class_sizes": [
+    12,
+    24,
+    12
+  ],
+  "quotient": [
+    [
+      5,
+      8,
+      3
+    ],
+    [
+      4,
+      7,
+      3
+    ],
+    [
+      2,
+      5,
+      3
+    ]
+  ],
+  "five_column_transfer_indices": [
+    1,
+    210
+  ],
+  "oeis_displayed_prefix_matches": 16,
+  "recurrence_certificates": 14,
+  "prescribed_first_rows": 48,
+  "row_minimal_eventual_orders": [
+    1,
+    1,
+    2,
+    3,
+    7,
+    9,
+    27
+  ],
+  "column_minimal_eventual_orders": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    4
+  ],
+  "barker_generating_functions": 5,
+  "hankel_determinant_indices": [
+    1,
+    208
+  ],
+  "direct_cell_counts": [
+    {
+      "height": 1,
+      "width": 5,
+      "count": 48
+    },
+    {
+      "height": 2,
+      "width": 5,
+      "count": 648
+    },
+    {
+      "height": 3,
+      "width": 5,
+      "count": 8856
+    },
+    {
+      "height": 4,
+      "width": 4,
+      "count": 17496
+    },
+    {
+      "height": 3,
+      "width": 3,
+      "count": 432
+    }
+  ],
+  "all_checks": "pass"
+}

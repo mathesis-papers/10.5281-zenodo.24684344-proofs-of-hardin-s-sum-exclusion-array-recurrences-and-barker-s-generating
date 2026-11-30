@@ -1,0 +1,40 @@
+{
+  "generated_paths": [
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "CONTRIBUTING.md",
+    "LICENSES/CC-BY-4.0.txt",
+    "README.md",
+    "formalization/nodes.json",
+    "manuscript/hardin233152/README.md",
+    "manuscript/hardin233152/certificate.json",
+    "manuscript/hardin233152/manifest.json",
+    "manuscript/hardin233152/metadata.json",
+    "manuscript/hardin233152/note.tex",
+    "manuscript/hardin233152/verification.json",
+    "manuscript/hardin233152/verify.py",
+    "paper.json",
+    "paper.pdf",
+    "source.archive"
+  ],
+  "generator_version": "0.1.0",
+  "sha256": {
+    "CHANGELOG.md": "d5bb1a185e7cee1fbf2ffb2f2392127f3186164dc9e1cb52c00cf905c013332b",
+    "CITATION.cff": "c27a7e86274da45f6d6cde717debf4e809335c9c44b8870e78a613b76abcda2b",
+    "CONTRIBUTING.md": "fafd66e63160b2a88f433af56d2af2b0f7bf6ed2fd417d46b54446ce07c627ff",
+    "LICENSES/CC-BY-4.0.txt": "58230517b7895aa219ff46a6ed63e67057a1582fb9ea054b16728a8c13525650",
+    "README.md": "81a98bd5dd2fbdbe7997f8bb660180978664341f3ad951ef09c0c8f19b54d086",
+    "formalization/nodes.json": "538cabe978ca815850ab7a8d3557cb9a2a23d570ee9f6ef8b45660c3b1c1ed20",
+    "manuscript/hardin233152/README.md": "02fba17d57234a03e9e23d27d4fc45dfff5913ae278e4d08260ad550875a166c",
+    "manuscript/hardin233152/certificate.json": "3063f98cb145a0bf1d7f63e63086b5fc363a6d55a2f664bb02d5ab2d60e629fc",
+    "manuscript/hardin233152/manifest.json": "2df2c62c64144f332fe89a4e83f539ab548264638f728a9dee0bf2cfe9ad8a56",
+    "manuscript/hardin233152/metadata.json": "9cff1cb3c76b20714068bcb20d45cb72819fce66a7e94a8f3a591e22d032f50b",
+    "manuscript/hardin233152/note.tex": "7062766358b336f4b605ad579d72c13209d09bed33a20cebba3c982471472782",
+    "manuscript/hardin233152/verification.json": "f31e5cd2803284d939f16fe2214c34be384eff34bd73a4a42c6e6734281d8a81",
+    "manuscript/hardin233152/verify.py": "5a91d80274a5adb6cdbd32c358b0cb33fee7b744c444b3b9938b38a5d2328295",
+    "paper.json": "12fbee29019fb8480ff43e6cc53bb539b7945fed3f6c1ada406d4b2f0581edf5",
+    "paper.pdf": "b9a8fd9dfd3ba4244ac8aac57221f70de666f60aec8dd8d517ad30755f99a5f7",
+    "source.archive": "124aaeaf6af54a3b2232c473e3a6b8f3dbe546f054e58842273c9ff22c690940"
+  },
+  "snapshot_identity": "0c345f46df68eb83a0b04f55a0eb9da5bde013c721732f948221d8fa9119a0d8"
+}
