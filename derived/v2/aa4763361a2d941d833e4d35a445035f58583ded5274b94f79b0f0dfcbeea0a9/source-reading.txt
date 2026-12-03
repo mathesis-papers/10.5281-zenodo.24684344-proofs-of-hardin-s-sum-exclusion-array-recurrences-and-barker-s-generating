@@ -1,0 +1,350 @@
+           Proofs of Hardin’s sum-exclusion array recurrences
+                   and Barker’s generating functions
+                                  Haobo Ma1             Wenlin Zhang2,1
+                                       1
+                                        ChronoAI Pte Ltd, Singapore
+                                   2
+                                       National University of Singapore
+
+                                             November 15, 2026
+                                                  CC BY 4.0
+
+
+
+                                                  Abstract
+         We prove Hardin’s empirical ﬁve-column recurrence in OEIS A233152, FORMULA 1
+      (entry revision 8; original entry December 5, 2013), for every height n ≥ 3 by a three-class
+      quotient of the legal rows. The resulting quotient gives an = 15an−1 − 18an−2 with a1 = 48
+      and a2 = 648, and proves Barker’s empirical generating function in FORMULA 2 of the same
+      entry (October 8, 2018). The same transfer argument proves all seven column recurrences
+      and all seven row-order claims in OEIS A233155, including orders 7, 9, and 27 for heights
+      ﬁve, six, and seven. The corresponding rational generating functions give their minimal
+      eventual orders.
+
+
+1    The counting problem
+For positive integers n, k, let T (n, k) count labelled arrays x = (xi,j ) ∈ {0, 1, 2}n×k such that
+
+                     xi,j + xi,j+1 ̸= 2                          (1 ≤ i ≤ n, 1 ≤ j < k),             (1)
+                   xi,j+1 + xi+1,j ̸= 2                          (1 ≤ i < n, 1 ≤ j < k).             (2)
+
+There is no vertical restriction, boundary identiﬁcation, or identiﬁcation under permutations of
+the three values. Reﬂecting every row reverses the chosen diagonal orientation without changing
+the count.
+    Hardin records the recurrence for an = T (n, 5) as “Empirical” in [1, FORMULA 1]; Barker
+records a generating function as “Empirical g.f.” in the next formula. The ﬁve-column sequence
+is also column 5 of Hardin’s table [2]. A direct row transfer has 48 states. The reduction below
+replaces it by three states and displays the identity responsible for the order-two recurrence.
+Thus the count is determined at every height, rather than by a match to a ﬁnite list of terms.
+Appendix A gives the same type of all-length proof for the companion formulas, including the
+explicit coeﬃcients in the separate row entries [4]. Hardin’s original entries and Barker’s later
+empirical formulas are the sources of the statements.
+
+Theorem 1. For an = T (n, 5), one has
+
+                  a1 = 48,       a2 = 648,              an = 15an−1 − 18an−2    (n ≥ 3).
+
+In particular,
+                                        ∑                 24z(2 − 3z)
+                                             an z n =                   .                            (3)
+                                       n≥1
+                                                        1 − 15z + 18z 2
+
+
+
+                                                         1
+2    A three-class row transfer
+A row r = (r1 , . . . , r5 ) is legal if rj + rj+1 ̸= 2 for 1 ≤ j < 5. There are 3 · 24 = 48 legal rows:
+the ﬁrst entry has three choices and each later entry has two. Write r → s if rj+1 + sj ̸= 2 for
+1 ≤ j < 5. Then arrays are exactly paths of legal rows with these directed transitions. For an
+unambiguous description of the partition, encode a row by
+                                   c(r) = r1 + 3r2 + 9r3 + 27r4 + 81r5 .
+The following sets of codes partition the legal rows:
+                    C0 = {0, 1, 30, 32, 90, 91, 151, 152, 210, 212, 241, 242},
+                    C1 = {3, 5, 9, 10, 27, 28, 48, 50, 81, 82, 97, 98, 144, 145,
+                                       160, 161, 192, 194, 214, 215, 232, 233, 237, 239},
+                    C2 = {16, 17, 52, 53, 84, 86, 156, 158, 189, 190, 225, 226}.
+For every legal row in Ci , the numbers of legal successors in C0 , C1 , C2 are the entries of row i
+of                                         
+                                    5 8 3
+                                           
+                              Q = 4 7 3  ,        w = (12, 24, 12).                            (4)
+                                    2 5 3
+Here wi = |Ci |. In particular, the classes can also be distinguished by their total successor
+counts 16, 14, 10.
+   We give an explicit ﬁnite way to check every entry of (4). If [P ] is 1 when P holds and 0
+otherwise, the number of successors of r in Ct is
+                           ∑
+                           2                      ∏
+                                                  4
+                                   [c(s) ∈ Ct ]        [sj + sj+1 ̸= 2] [rj+1 + sj ̸= 2].           (5)
+                       s1 ,...,s5 =0              j=1
+
+For the 12, 24, and 12 rows in the displayed classes, respectively, the triples from (5) are (5, 8, 3),
+(4, 7, 3), and (2, 5, 3). This is a ﬁnite certiﬁcate: the three code sets and the four-bond tests
+specify every summand. The accompanying certificate.json lists all 48 triples; verify.py
+recomputes them directly from the two adjacency conditions.
+
+Proof of Theorem 1. Let fm (i) be the number of ways to append m rows to any ﬁxed row in
+Ci . For m = 0 it is 1. If fm depends only on the class, the successor counts give fm+1 = Qfm ,
+so induction proves fm = Qm 1, where 1 = (1, 1, 1)T . Choosing the ﬁrst row therefore gives, for
+every n ≥ 1,
+                                         an = wQn−1 1.                                       (6)
+Direct multiplication gives
+                                                                   
+                                16                         222
+                                                           
+                          Q1 = 14 ,              Q 1 = 192 = 15Q1 − 181.
+                                                    2
+
+                                10                         132
+
+Multiplying this vector identity by wQn−3 proves the recurrence for every n ≥ 3. Equation (6)
+also gives a1 = 12 + 24 + 12 = 48 and a2 = 12 · 16 + 24 · 14 + 12 · 10 = 648. Finally, for A(z) =
+∑
+  n≥1 an z , the recurrence implies (1 − 15z + 18z )A(z) = 48z + (648 − 15 · 48)z = 48z − 72z ,
+          n                                       2                              2              2
+
+which is (3) as an identity of formal power series.
+                                √                      √
+Corollary 2. Put α = (15 + 3 17)/2 and β = (15 − 3 17)/2. For n ≥ 1,
+                                       (           )              (         )
+                                       96               96
+                            an = 24 + √    αn−1 + 24 − √    β n−1 .
+                                        17               17
+Consequently an+1 /an → α.
+
+                                                          2
+Proof. Both powers satisfy the recurrence since α, β are roots of t2 − 15t + 18. Their stated
+combination has values 48 and 648 √at n = 1, 2, so uniqueness of the recurrence proves the
+formula. As 0 < β < α and 24 + 96/ 17 > 0, division by αn−1 gives the limit.
+
+    The recurrence has minimal order even among eventual homogeneous recurrences with con-
+stant real coeﬃcients. Indeed, put Dn = an an+2 − a2n+1 . Then D1 = 5184, and the recurrence
+gives
+                        Dn+1 = an+2 (15an+1 − an+2 ) − 18a2n+1 = 18Dn .
+Thus Dn = 5184 · 18n−1 > 0 for every n ≥ 1, whereas an eventual ﬁrst-order recurrence would
+force all suﬃciently late Dn to vanish. The empty array has count T (0, 5) = 1 if that convention
+is added. It does not extend the recurrence to n = 2: 15 · 48 − 18 = 702 ̸= 648.
+                                                                                     (i)
+Corollary 3 (A prescribed ﬁrst row). Fix a legal ﬁrst row in Ci , and let un count its extensions
+to height n ≥ 1. Set (d0 , d1 , d2 ) = (16, 14, 10). Then
+                      (i)            (i)                         (i)       (i)
+                    u1 = 1,        u2 = di ,         n = 15un−1 − 18un−2
+                                                    u(i)                           (n ≥ 3),
+
+and
+                                       ∑              z + (di − 15)z 2
+                                             u(i) n
+                                              n z =                    .
+                                       n≥1
+                                                      1 − 15z + 18z 2
+
+The same recurrence holds for every ﬁxed linear combination of the counts with prescribed ﬁrst
+rows.
+
+Proof. The count is the ith coordinate of Qn−1 1. Multiplying Q2 1 = 15Q1 − 181 by Qn−3
+proves the recurrence coordinatewise. Multiplication of its power series by 1 − 15z + 18z 2 gives
+the displayed numerator. Linearity proves the last assertion.
+
+
+3      Companion formulas and veriﬁcation scope
+Appendix A proves the explicit recurrences in the companion entries by the same path-counting
+argument. In the table, “Proved” refers to a formula or empirical claim actually recorded by
+its source. The prescribed-boundary statement is an additional consequence, not a conjecture
+posed there.
+
+    Source item                                            Mathematical coverage
+    A233152, FORMULA 1                                     Proved: Theorem 1.
+    A233152, FORMULA 2 (Barker, 2018)                      Proved: equation (3).
+    A233155, column k = 5                                  Proved: Theorem 1.
+    A233155, columns k = 1, 2, 3, 4, 6, 7                  Proved: Appendix A, Table 1.
+    A233155, rows n = 1, 2, 3, 4                           Proved: Appendix A, Table 2.
+    A233155, rows n = 5, 6, 7 (orders 7, 9, 27);           Proved: Appendix A, including minimality.
+    A233158–A233160, FORMULA
+    A233153–A233154, FORMULA 1–2;                          Proved: recurrences and Barker’s generating
+    A233156–A233157, FORMULA 1–2                           functions, Appendix A.
+    A233155, six CROSSREFS identities                      Proved: equations (9)–(10).
+    Prescribed ﬁrst row                                    Not posed; proved in Corollary 3.
+    Extension to height zero with count 1                  Not asserted in the source; fails at n = 2:
+                                                           702 ̸= 648.
+    Speciﬁc formulas for other heights and widths          Not covered.
+
+   The pinned Lean declaration HardinA233152Column.result in [5] states the ﬁve-column
+recurrence at every index n + 3 for n ∈ N. Its deﬁnitions use exactly (1)–(2). The declaration
+finite_certificate supplies the successor counts, class sizes, and Q3 1 = 15Q2 1 − 18Q1.
+
+
+                                                       3
+The shared ﬁle [6] deﬁnes the literal array count T, the two adjacency predicates rowLegal and
+compatible, and count_transfer, the quotient-to-array counting identity for heights n+2 with
+n ∈ N. The generating functions, closed form, minimality, and prescribed-boundary corollary
+have written proofs here. The companion recurrences use the written transfer lemma and exact
+ﬁnite vector identities. Their minimal orders use exact polynomial greatest-common-divisor
+computations.
+
+
+A     Explicit companion recurrences
+Here is a single reduction that makes the further ﬁnite certiﬁcates suﬃcient for all lengths. For
+a ﬁnite directed graph with adjacency matrix M , let v0 = 1, vj+1 = M vj , and bℓ = 1T M ℓ−1 1
+for ℓ ≥ 1.
+
+Lemma 4. If integers d ≥ 1, s ≥ 0, and c1 , . . . , cd satisfy
+
+                                                          ∑
+                                                          d
+                                                vs+d =           cj vs+d−j ,                              (7)
+                                                         j=1
+
+            ∑d
+then bℓ =    j=1 cj bℓ−j for every ℓ ≥ s + d + 1.
+
+Proof. Multiply (7) by 1T M ℓ−1−s−d . The exponent is nonnegative in the stated range and the
+jth term becomes cj bℓ−j .
+
+    Writing bm = 0 for m ≤ 0 for power-series calculations, put
+                                                                                               
+                               ∑
+                               d                                    ∑
+                                                                    s+d           ∑
+                                                                                  d
+                  D(z) = 1 −         cj z j ,        N (z) =              bm −         cj bm−j  z m .   (8)
+                               j=1                                 m=1            j=1
+                    ∑
+The lemma gives m≥1 bm z m = N (z)/D(z). If cd ̸= 0 and gcd(N, D) = 1, the eventual
+homogeneous recurrence has minimal order d: any other eventual recurrence gives a polynomial
+E with E(z)N (z)/D(z) polynomial, so coprimality implies D | E. This also applies to real
+coeﬃcients, since coprimality over Q supplies a polynomial Bézout identity over R.
+   For ﬁxed width k, take all legal k-entry rows as vertices and use the transition r → s deﬁned
+above. The state count is 3 · 2k−1 and bℓ = T (ℓ, k). For ﬁxed height h, take all columns
+u ∈ {0, 1, 2}h as vertices. A transition u → v is allowed exactly when
+
+                      ui + vi ̸= 2 (1 ≤ i ≤ h),                  vi + ui+1 ̸= 2 (1 ≤ i < h).
+
+These are the horizontal and antidiagonal bonds across two columns. There are 3h states, and
+now bℓ = T (h, ℓ). In both orientations the path-to-array map and its inverse concatenate the
+successive slices, so every admissible array is counted once.
+
+                        Width k      States        (c1 , . . . , cd )             s      First ℓ
+                               1           3       (3)                            0            2
+                               2           6       (4)                            0            2
+                               3          12       (6)                            0            2
+                               4          24       (9)                            1            2
+                               5          48       (15, −18)                      0            3
+                               6          96       (25, −90, 81)                  1            4
+                               7         192       (42, −351, 972, −810)          0            5
+
+Table 1: Column formulas of A233155. “First ℓ” includes the additional scalar boundary check
+when s = 1.
+
+                                                             4
+                              Height h    States      (c1 , . . . , cd )   s   First ℓ
+                                      1        3      (2)                  0        2
+                                      2        9      (3)                  1        3
+                                      3       27      (5, −2)              2        5
+                                      4       81      (9, −15, 6)          4        8
+
+Table 2: Row formulas of A233155 for heights one through four. The length ℓ is the number of
+columns.
+
+   For the remaining three rows of A233155, the explicit coeﬃcients are recorded in A233158,
+A233159, and A233160, respectively [4]:
+
+              c(5) = (16, −64, 76, 17, −84, 48, −8),
+              c(6) = (30, −283, 1038, −573, −6705, 21056, −27636, 17216, −4128),
+              c(7) = (55, −1066, 8965, −19778, −225541, 2020719,
+                      − 6851286, 7381301, 20655503, −79401996, 80882723,
+                     65337447, −222811374, 135953338, 120111164,
+                      − 197698384, 43440564, 76879396, −52839536, −1810608,
+                     13170096, −4166800, −433792, 532928, −126464, 13056, −512).
+
+The triples (states, s, ﬁrst ℓ) are (243, 4, 12), (729, 6, 16), and (2187, 6, 34); the corresponding
+orders are d = 7, 9, 27. These give exactly the thresholds in the original entries.
+   For each of the fourteen ﬁxed-width or ﬁxed-height cases, form v0 , . . . , vs+d by the displayed
+transition tests. Equation (7) holds in every coordinate. The vectors and zero residuals ap-
+pear in certificate.json. The enumeration in verify.py checks these identities and veriﬁes
+gcd(N, D) = 1 in all fourteen cases. Thus Lemma 4 proves each recurrence from ℓ = s + d + 1
+onward. The earlier boundary checks in Table 1 are T (2, 4) = 216 = 9 · 24 and
+
+                        T (4, 6) = 842616 = 25 · 40392 − 90 · 1944 + 81 · 96.
+
+This establishes exactly the ﬁrst indices stated in the tables. For row 1 there is also the direct
+formula T (1, k) = 3 · 2k−1 : each new entry has two choices.
+
+Corollary 5 (The listed cross-reference identities). For every n ≥ 1,
+
+           T (n, 1) = 3n ,   T (n, 2) = 6 · 4n−1 ,      T (n, 3) = 2 · 6n ,        T (n, 4) = 24 · 9n−1 .    (9)
+
+For every k ≥ 1, and then for k ≥ 2, respectively,
+
+                              T (1, k) = 3 · 2k−1 ,          T (2, k) = 8 · 3k−1 .                          (10)
+
+These establish the six sequence identities in A233155, CROSSREFS, with its stated shifts and
+ranges.
+
+Proof. The ﬁrst four recurrences have order one and begin at n = 2. Their ﬁrst terms are
+3, 6, 12, 24, so induction gives (9). Row 1 follows by the two choices for each new entry. For row
+2, T (2, 2) = 24 and the multiplier is 3 from k = 3 onward, giving (10). The cited cross-reference
+entries give exactly these powers: A000244(n) = 3n , A002023(n) = 6 · 4n , A000400(n) = 6n ,
+A055275(n) = 8 · 9n−1 for n ≥ 1, A003945(k) = 3 · 2k−1 for k ≥ 1, and A005051(k − 1) =
+8 · 3k−1 .
+
+
+
+
+                                                        5
+                                                                                ∑                 n
+Corollary 6 (Barker’s companion generating functions). Let Gk (z) =               n≥1 T (n, k)z       and
+        ∑
+Hh (z) = k≥1 T (h, k)z k . Then
+
+                          24z(4 − 19z + 18z 2 )
+                G6 (z) =                         ,
+                         1 − 25z + 90z 2 − 81z 3
+                           24z(8 − 93z + 279z 2 − 270z 3 )
+                G7 (z) =                                      ,
+                         (1 − 3z)(1 − 39z + 234z 2 − 270z 3 )
+                         3z(9 − 13z + 2z 2 − 8z 3 )
+                H3 (z) =                            ,
+                               1 − 5z + 2z 2
+                         3z(27 − 115z + 117z 2 − 186z 3 + 96z 4 − 360z 5 + 216z 6 )
+                H4 (z) =                                                            .
+                                            1 − 9z + 15z 2 − 6z 3
+Proof. Apply (8) to the corresponding row of each table. The required ﬁrst terms are the sums
+of v0 , . . . , vs+d−1 ; substitution gives the displayed numerators. For G7 , the denominator expands
+to 1−42z +351z 2 −972z 3 +810z 4 . These are the empirical formulas signed by Barker on October
+8, 2018 (A233153–A233154) [3], and October 9, 2018 (A233156–A233157) [4].
+
+
+References
+[1] R. H. Hardin; C. Barker (generating function). OEIS A233152, NAME, FORMULA 1–2,
+    OFFSET and CROSSREFS. Entry originated December 5, 2013; revision 8 dated October
+    8, 2018. oeis.org/A233152. Accessed November 15, 2026.
+
+[2] R. H. Hardin. OEIS A233155, NAME, FORMULA (column and row recurrences). Entry
+    originated December 5, 2013; revision 6 dated September 3, 2022. oeis.org/A233155.
+    Accessed November 15, 2026. The six CROSSREFS entries A000244, A002023, A000400,
+    A055275, A003945 and A005051 supply the power formulas quoted above.
+
+[3] R. H. Hardin; C. Barker (generating functions). OEIS A233153 and A233154, NAME and
+    FORMULA 1–2. Entries originated December 5, 2013; generating functions October 8,
+    2018. A233153; A233154. Accessed November 15, 2026.
+
+[4] R. H. Hardin; C. Barker (generating functions for heights 3 and 4). OEIS
+    A233156–A233160, NAME and FORMULA. Entries originated December 5, 2013; Barker’s
+    generating functions October 9, 2018. A233156; A233157; A233158; A233159; A233160.
+    Accessed November 15, 2026.
+
+[5] Five-column sum-exclusion recurrence: formal declarations result and
+    finite_certificate. Pinned Lean source, revision
+    c756180f856821b32ddcd5bd4ece12abe20eb600.
+
+[6] Literal row counting and quotient identities: declarations T, rowLegal, compatible, and
+    count_transfer. Pinned Lean source, revision
+    c756180f856821b32ddcd5bd4ece12abe20eb600.
+
+
+
+
+                                                  6
+
